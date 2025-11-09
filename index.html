@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Summarizer - Offline Rule-Based Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 Text Summarizer</h1>
+            <p class="subtitle">Rule-based summarization powered by keyword extraction and sentence scoring</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>Input Text</h2>
+                <div class="input-controls">
+                    <button id="pasteBtn" class="btn btn-secondary">
+                        <span class="icon">📋</span> Paste Text
+                    </button>
+                    <label for="fileInput" class="btn btn-secondary file-label">
+                        <span class="icon">📁</span> Upload File
+                        <input type="file" id="fileInput" accept=".txt,.pdf,.doc,.docx" hidden>
+                    </label>
+                    <button id="clearBtn" class="btn btn-danger">
+                        <span class="icon">🗑️</span> Clear
+                    </button>
+                </div>
+                <textarea id="inputText" placeholder="Paste or type your text here, or upload a file above..." rows="12"></textarea>
+                <div class="text-stats">
+                    <span id="wordCount">Words: 0</span>
+                    <span id="sentenceCount">Sentences: 0</span>
+                    <span id="charCount">Characters: 0</span>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="settings-section">
+                <h2>Summarization Settings</h2>
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label for="summaryLength">Summary Length (%)</label>
+                        <div class="slider-container">
+                            <input type="range" id="summaryLength" min="10" max="50" value="30" step="5">
+                            <span id="summaryLengthValue">30%</span>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label for="sentenceCount">Or Number of Sentences</label>
+                        <input type="number" id="sentenceCount" min="1" max="50" value="5" placeholder="Auto">
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="highlightKey" checked>
+                            Highlight key sentences
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="showKeywords" checked>
+                            Show extracted keywords
+                        </label>
+                    </div>
+                </div>
+                <button id="summarizeBtn" class="btn btn-primary btn-large">
+                    <span class="icon">⚡</span> Generate Summary
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Summary Results</h2>
+
+                <!-- Keywords Display -->
+                <div id="keywordsContainer" class="keywords-container">
+                    <h3>Extracted Keywords</h3>
+                    <div id="keywordsList" class="keywords-list"></div>
+                </div>
+
+                <!-- Summary Display -->
+                <div class="summary-container">
+                    <h3>Summary</h3>
+                    <div id="summaryOutput" class="summary-output"></div>
+                    <div class="summary-stats">
+                        <span id="summaryWordCount">Words: 0</span>
+                        <span id="summarySentenceCount">Sentences: 0</span>
+                        <span id="compressionRatio">Compression: 0%</span>
+                    </div>
+                </div>
+
+                <!-- Export Controls -->
+                <div class="export-controls">
+                    <button id="exportTxt" class="btn btn-secondary">
+                        <span class="icon">💾</span> Export as TXT
+                    </button>
+                    <button id="exportPdf" class="btn btn-secondary">
+                        <span class="icon">📑</span> Export as PDF
+                    </button>
+                    <button id="copySummary" class="btn btn-secondary">
+                        <span class="icon">📋</span> Copy to Clipboard
+                    </button>
+                </div>
+            </section>
+
+            <!-- Algorithm Info Section -->
+            <section class="info-section">
+                <details>
+                    <summary>How does this work?</summary>
+                    <div class="info-content">
+                        <h3>Rule-Based Summarization Algorithms</h3>
+                        <ol>
+                            <li><strong>Text Preprocessing:</strong> Tokenization, stop word removal, and text normalization</li>
+                            <li><strong>Word Frequency Analysis:</strong> Calculates term frequency (TF) for each word</li>
+                            <li><strong>Keyword Extraction:</strong> Identifies most significant words based on frequency and position</li>
+                            <li><strong>Sentence Scoring:</strong> Scores sentences based on:
+                                <ul>
+                                    <li>Presence of keywords</li>
+                                    <li>Position in document (first sentences get bonus)</li>
+                                    <li>Sentence length (optimal length preferred)</li>
+                                    <li>Numerical data presence</li>
+                                </ul>
+                            </li>
+                            <li><strong>Summary Generation:</strong> Selects top-ranked sentences while maintaining original order</li>
+                        </ol>
+                        <p><strong>Note:</strong> This tool works completely offline and uses no AI models or online services.</p>
+                    </div>
+                </details>
+            </section>
+        </main>
+
+        <footer>
+            <p>Offline Text Summarizer | No AI | No Internet Required | Fully Open Source</p>
+        </footer>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="summarizer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

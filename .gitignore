@@ -1,0 +1,23 @@
+# Editor directories and files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Test files (keep sample-text.txt for users)
+test*.txt
+test*.pdf
+
+# Temporary files
+*.tmp
+*.log
+
+# Node modules (if future development uses npm)
+node_modules/
+package-lock.json
+
+# Build outputs (if future build process added)
+dist/
+build/
